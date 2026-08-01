@@ -1,0 +1,106 @@
+.st-page {
+  padding-top: 38px;
+  background: #ffffff;
+}
+
+.st-card {
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid #dde6f2;
+  box-shadow: 0 6px 20px rgba(26, 43, 63, 0.04);
+}
+
+.st-chart-wrap {
+  max-width: 980px;
+  padding-top: 0;
+}
+
+.st-chart-wrap svg {
+  height: 410px;
+}
+
+body.st-white-bg {
+  background: #ffffff !important;
+}
+
+.st-bar {
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.st-bar:hover {
+  opacity: 1 !important;
+}
+
+.st-bar-label {
+  fill: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: Aptos, 'Aptos Display', 'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.st-status-label {
+  fill: #2c4765;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: Aptos, 'Aptos Display', 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.st-source {
+  margin: 14px auto 0;
+  max-width: 780px;
+  color: #70839a;
+  font-size: 0.78rem;
+}
+
+.plot-area {
+  fill: #fcfdff;
+  stroke: #c9d8ea;
+  stroke-width: 1.35;
+}
+
+.grid-line {
+  stroke: #dde6f2;
+  stroke-width: 1;
+  opacity: 0.6;
+  stroke-dasharray: 3 3;
+}
+
+.axis-line {
+  stroke: #8ea3b9;
+  stroke-width: 2;
+}
+
+.axis-tick {
+  fill: #70839a;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: Aptos, 'Aptos Display', 'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.axis-caption {
+  fill: #2c4765;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: Aptos, 'Aptos Display', 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+  text-anchor: middle;
+}
+
+.center {
+  text-anchor: middle;
+}
+
+.y-tick-label {
+  text-anchor: end;
+}
+
+@media (max-width: 980px) {
+  .st-chart-wrap svg {
+    height: auto;
+    aspect-ratio: 2.09;
+  }
+}

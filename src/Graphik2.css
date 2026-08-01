@@ -1,0 +1,163 @@
+.gt-page {
+  padding-top: 38px;
+  background: #ffffff;
+}
+
+.gt-card {
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid #dde6f2;
+  box-shadow: 0 6px 20px rgba(26, 43, 63, 0.04);
+}
+
+.gt-chart-wrap {
+  max-width: 820px;
+  padding-top: 0;
+}
+
+.gt-chart-wrap svg {
+  height: 348px;
+}
+
+body.gt-white-bg {
+  background: #ffffff !important;
+}
+
+.gt-loop {
+  fill: none;
+  stroke-linecap: butt;
+  stroke-width: 44;
+}
+
+.gt-loop-learn {
+  stroke: #2f59b7;
+}
+
+.gt-loop-measure {
+  stroke: #4f81dd;
+}
+
+.gt-loop-build {
+  stroke: #7aa6f2;
+}
+
+.gt-core {
+  fill: #ffffff;
+  stroke: none;
+}
+
+.gt-core-line {
+  fill: #24384d;
+  font-size: 25px;
+  font-weight: 600;
+  text-anchor: middle;
+  font-family: Aptos, 'Aptos Display', 'Segoe UI', sans-serif;
+}
+
+.gt-label {
+  fill: #607891;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gt-label-cap {
+  font-size: 14px;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.gt-label-muted {
+  font-size: 16px;
+  fill: #8ea3b9;
+}
+
+.gt-label-left {
+  text-anchor: end;
+}
+
+.gt-label-right {
+  text-anchor: start;
+}
+
+.gt-ring-label {
+  fill: #2c4765;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.gt-ring-label-left {
+  text-anchor: end;
+}
+
+.gt-ring-label-right {
+  text-anchor: start;
+}
+
+.gt-ring-label-bottom {
+  text-anchor: middle;
+}
+
+.gt-page .compare-card .panel-head {
+  margin-bottom: 14px;
+}
+
+.gt-page .compare-card .panel-head h2 {
+  font-size: clamp(1.28rem, 1.7vw, 1.62rem);
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  color: #24384d;
+}
+
+.gt-page .compare-card .panel-head p {
+  max-width: 580px;
+  font-size: clamp(0.96rem, 1.12vw, 1.08rem);
+  line-height: 1.45;
+  color: #7d91a7;
+}
+
+@media (max-width: 980px) {
+  .gt-chart-wrap {
+    padding-inline: 0;
+  }
+
+  .gt-chart-wrap svg {
+    height: 310px;
+  }
+
+  .gt-core-line {
+    font-size: 22px;
+  }
+
+  .gt-label-cap,
+  .gt-label-muted {
+    font-size: 13px;
+  }
+
+  .gt-ring-label {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gt-chart-wrap svg {
+    height: 248px;
+  }
+
+  .gt-core-line {
+    font-size: 18px;
+  }
+
+  .gt-label-cap,
+  .gt-label-muted {
+    font-size: 12px;
+  }
+
+  .gt-ring-label {
+    font-size: 13px;
+  }
+
+  .gt-page .compare-card .panel-head {
+    margin-bottom: 18px;
+  }
+}

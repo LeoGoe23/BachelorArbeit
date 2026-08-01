@@ -1,0 +1,101 @@
+Startup-Name	Status / Cluster	Geschäftsmodell	Gründungsjahr	K1: MVP-Speed (Wochen)	K2: HypothesenTest	K3: Validierung	K4: Low-Code Einsatz	K5: Initial Burn (€)	K6: Kern-KPIs	K7: Pivot	K9: Co-Creation	K10: PMF vor Skalierung	Unternehmensbewertung	Gesamterfolg	Gesamtes Funding	Reason of Failure / Success Factor
+MealSurfers	Erfolgreich	B2C / P2P Marketplace	2015	32	1	4	4	5000	2	5	5	1	100000	6	0 €	Failure: Failed to Pivot / No PMF
+Browserless	Erfolgreich	B2B SaaS / API	2017	8	2	3	1	500	2	4	5	5	200000	7	0 €	Success: Niche Focus & Open-Source PMF
+Voyagu	Erfolgreich	B2B2C / Marketplace	2020	78	3	3	1	600000	2	5	5	5	10000000	7	2.000.000 €	Success: Resilient Team & High Repeat Rate
+DenberTech	Insolvenz / Gefloppt	B2B / SaaS	2022	k.A.	3	1	1	5000	3	1	5	1	0 €	3	0 €	Failure: No Market Need (Hype driven)
+PubLoft	Insolvenz / Gefloppt	B2B Subscription Marketplace	2017	4	1	2	5	70000	2	2	1	1	1000000	5	100000	Premature Scaling & Overspending
+Star Sync	Insolvenz / Gefloppt	B2C Marketplace	2021	52	1	1	1	100000	1	1	1	1	100000	2	0	No Market Need
+Benja	Insolvenz / Gefloppt	B2B Ad Network	2015	5	2	2	4	100000	2	4	1	1	10000000	5	2800000	Fraud & Cash Flow Issues
+Observa	Insolvenz / Gefloppt	B2B SaaS	2020	14	3	2	2	91454	1	3	2	1	6600000	3	462000	Bad Market Fit
+WePlate	Insolvenz / Gefloppt	B2B SaaS	2021	24	3	2	1	10000	2	1	2	1	0	3	0	Bad Market Fit
+Design In DC	Erfolgreich	B2B Digital Design Agency	2018	4	3	4	5	1000	4	1	5	5	3000000	9	0	Storytelling & Co-Creation
+FinMasters	Erfolgreich	B2C Content Media	2020	12	1	2	4	50000	2	1	1	2	240000	6	477924	Nischen-Erfahrung & Kapitalausstattung
+Tweet Hunter	Erfolgreich	B2B SaaS	2021	1	4	4	1	1000	4	5	4	5	2500000	8	0	Starke PMF & Influencer-Partnerschaft
+Woovly	Erfolgreich	B2C Social Commerce	2019	12	4	4	1	500	3	5	5	5	10000000	8	0	Community-Led Organic Growth & Micro-Influencers
+BaseTemplates	Erfolgreich	B2B Digital Products	2019	4	5	4	5	10000	3	1	3	5	750000	8	0	Founder-Problem-Fit & Content-Led Growth
+Sisu Academy	Insolvenz / Gefloppt	Non-Profit Education	2017	312	2	2	3	70000	2	3	2	1	0	4	1000000	Cashflow Issues & High Overhead
+Corebook	Erfolgreich	B2B SaaS	2020	104	5	4	1	5000	3	1	5	5	1200000	8	200000	Customer Feedback & Niche Focus
+Headlime	Erfolgreich	B2B SaaS	2020	4	4	5	1	1000	4	5	4	5	1000000	9	0	Fast Adaptation to AI & Build in Public
+Fibery	Erfolgreich	B2B SaaS	2017	104	3	4	1	500000	3	3	3	4	15500000	7	3100000	Nischen-Fokus (Product Teams)
+Plutoview	Erfolgreich	B2B SaaS / API	2019	8	3	3	1	50000	3	5	3	4	2500000	8	385000	Successful Pivot to API & Launch Validation
+WotNot	Erfolgreich	B2B SaaS	2019	4	5	2	1	5000	3	4	5	5	15000000	9	0	Agency Spin-off & Strong Client Co-Creation
+Bildr	Erfolgreich	B2B SaaS	2020	k.A.	5	4	5	300000	5	2	5	4	7500000	7	1500000	Agency Spin-off & Dogfooding
+Vimcal	Erfolgreich	B2B/B2C SaaS (Productivity)	2016	26	5	2	1	100000	3	5	5	5	5000000	8	1000000	Customer Onboarding DNA & Founder-Problem-Fit
+Reform	Erfolgreich	B2B SaaS	2021	4	5	2	1	50000	3	5	5	4	k.A.	8	0	Early Access Landing Page & Mom Test Validation
+ZenMaid	Erfolgreich	B2B SaaS	2013	26	2	5	1	50000	3	1	2	3	7500000	8	0	Niche Focus & Persistence
+GoRails	Erfolgreich	B2B SaaS / Education	2014	36	2	4	1	50000	3	1	3	4	5000000	9	0	Audience-First & Weekly Content Consistency
+Upvoty	Erfolgreich	B2B SaaS	2019	12	5	4	1	50000	3	1	4	5	1200000	8	0	Landing Page Validation & Viral Product Loop
+Tactiq	Erfolgreich	B2B SaaS / Browser Extension	2020	4	5	5	1	20000	5	3	4	5	7500000	8	0	Product-Led Growth & Rapid MVP Validation
+Rize	Erfolgreich	B2B/B2C SaaS (Productivity)	2020	12	5	4	1	75000	3	5	5	5	600000	8	0	Targeted Wedge Validation & Content Creator Marketing
+Tally	Erfolgreich	B2B SaaS / No-Code	2020	8	4	4	1	50000	3	5	5	4	500000	8	0	Product-Led Growth & Community Building
+MicroConf	Erfolgreich	Community / Education / Fund	2011	12	3	4	1	10000	3	5	3	5	28000000	9	28000000	Audience-First Community & Content Marketing
+Syria Airlift Project	Insolvenz / Gefloppt	Non-Profit / Hardware & Drones	2014	40	3	3	1	50000	2	1	3	1	0	4	48500	Lack of Business Model & Founder Burnout
+Mubert	Erfolgreich	B2B/B2C AI Music & SaaS	2016	24	4	4	1	300000	4	5	4	5	10000000	9	2600000	AI-Driven Product Innovation & B2B API Pivot
+ZenOutreach	Erfolgreich	B2B Services / Lead Gen	2021	4	3	4	1	10000	3	5	4	4	300000	7	0	Niche Down to Agencies & High Margins
+Headway	Erfolgreich	B2B Services / Agency	2015	4	5	4	1	50000	3	1	4	5	20000000	8	0	Niche Agency Positioning & Cross-Functional Growth
+MarketMuse	Erfolgreich	B2B SaaS / AI Content Intelligence	2013	24	4	4	1	8000000	4	3	4	5	40000000	8	8000000	Publisher Pilots & AI Content Optimization
+Crabi	Erfolgreich	InsurTech / Full-Stack Insurance	2017	104	3	4	1	8000000	3	4	4	4	40000000	8	8000000	Regulatory Approval & Localized Product Adaptation
+Photopea	Erfolgreich	Design / Web App	2013	208	4	5	1	200000	5	5	4	5	6000000	9	0	Solo Web App & Ad Monetization
+SnapShooter	Erfolgreich	B2B SaaS / Server Backup	2017	2	3	4	1	5000	4	1	4	5	1500000	8	0	Rapid MVP Build & Build in Public
+Siempo	Insolvenz / Gefloppt	Health Tech / Digital Wellness	2016	52	3	3	2	1100000	2	4	3	1	0	3	1100000	Lack of Product-Market-Fit & Platform Limitations
+AKKO	Erfolgreich	InsurTech / Device Protection SaaS	2018	24	4	4	1	1000000	4	5	4	5	12000000	8	3000000	B2B2C Ecosystem & Universal Bundling
+ManyRequests	Erfolgreich	B2B SaaS / Client Portal	2019	16	4	3	1	50000	4	5	4	4	2000000	7	0	Agency Niche Positioning & Product Rewrite
+FeedCheck	Erfolgreich	B2B SaaS / Review Analytics	2016	16	4	4	1	50000	4	4	4	5	1500000	8	0	Customer Review Analytics & SEO Growth
+CSS for JavaScript Developers	Erfolgreich	Education / Online Course	2020	24	5	5	1	100000	4	1	4	5	550000	9	550000	Pre-Order Validation & Interactive Learning
+Xena Intelligence	Erfolgreich	B2B SaaS / E-Commerce Analytics	2020	16	4	4	1	50000	4	4	4	5	1500000	8	0	Amazon Analytics & E-Commerce Growth SaaS
+Zogics	Erfolgreich	e-Commerce / Cleaning Products	2006	52	4	4	1	100000	4	4	4	5	20000000	9	0	Facility Cleaning Products & Expansion
+Ombori	Erfolgreich	Retail Tech / IoT & Digital Experiences	2014	104	4	4	1	300000	4	5	4	5	20000000	8	0	COVID IoT Pivot & Enterprise Partnerships
+Aplano	Erfolgreich	B2B SaaS / Employee Scheduling	2017	104	4	4	1	200000	4	1	3	4	1000000	7	0	Freemium Launch & Employee Scheduling SaaS
+Hawkers	Erfolgreich	e-Commerce / Fashion Sunglasses	2013	4	4	5	1	300	5	4	4	5	60000000	9	70000000	Influencer Marketing & Social Media Ads
+Financer	Erfolgreich	FinTech / Financial Comparison	2016	4	3	4	1	25000	4	4	3	5	6000000	9	0	SEO & Global Intrapreneurship Team
+Leilo	Erfolgreich	Food & Beverage / Relaxation CPG	2018	104	3	3	1	100000	4	3	3	4	960000	8	0	On-the-ground Sampling & Kava-based CPG
+BizzBee Solutions	Erfolgreich	B2B Services / Lead Gen	2015	4	3	4	1	10000	4	4	4	4	216000	7	0	LinkedIn & Email B2B Outreach
+Freshconnect	Insolvenz / Gefloppt	AgriTech / B2B Marketplace	2018	54	4	4	2	20000	4	3	3	2	335000	5	20000	Lack of Focus, Bad Hiring & Funding Failure
+Embarque	Erfolgreich	B2B Services / Content & SEO	2020	4	4	4	1	10000	4	4	4	4	144000	8	0	Productized SEO Content & Community Engagement
+Endeavorun	Erfolgreich	Health / Fitness Retreats	2019	12	4	3	1	25000	3	4	4	4	250000	7	0	Pro-Style Training Camps & COVID Pivot
+No Code Founders	Erfolgreich	Education / No-Code Community	2019	2	3	4	5	10000	4	4	5	4	180000	8	0	No-Code Community Building & Paid Partnerships
+ResumeMaker.Online	Erfolgreich	Productivity / Resume Builder	2018	24	4	5	1	25000	4	3	3	4	230000	7	0	Product Hunt Launch & Freemium Simplicity
+Frontend Mentor	Erfolgreich	EdTech / Developer Platform	2018	1	4	4	1	50000	4	3	4	5	204000	8	0	Freemium Model & Community Building
+Flexiple	Erfolgreich	HR Tech / Freelance Talent Marketplace	2017	16	4	4	1	150000	4	4	4	5	6000000	8	0	Vetted Talent Marketplace & SEO Growth
+Lernin Games	Insolvenz / Gefloppt	EdTech / Mobile Learning Games	2017	24	3	4	1	1500000	4	3	3	2	120000	4	1500000	Delayed Monetization & High Burn Rate
+openmargin	Insolvenz / Gefloppt	Productivity / Social E-Reader	2009	60	3	3	1	130000	3	2	3	2	40000	3	130000	Lack of Focus, Amazon Monopoly & Too Early
+VacationBird	Insolvenz / Gefloppt	Travel / Vacation Rentals	2011	60	1	1	1	60000	2	1	1	1	0	2	60000	Misalignment of Incentives & Poor Planning
+Cam.ly	Insolvenz / Gefloppt	Hardware / Consumer IoT	2011	20	2	1	1	50000	3	1	1	1	0	3	k.A.	Poor Product & Fundraising Failure
+RingDaddy	Insolvenz / Gefloppt	Marketing / SMS SaaS	2021	1	3	3	5	1000	3	3	3	1	50	2	0	No-Code MVP & Negative Audience Reaction
+Sumathavanit	Insolvenz / Gefloppt	Food & Beverage / Healthy Juice	2020	3	1	3	1	3000	2	1	2	1	300	1	3000	No Market Validation & Low Profit Margins
+Toki	Insolvenz / Gefloppt	Marketing / TikTok Analytics	2020	8	3	3	1	10000	3	2	3	1	2000	3	0	Lack of Motivation & Founder-Market Fit
+Creator Growth Lab	Insolvenz / Gefloppt	Marketing / Instagram Growth	2019	12	3	3	1	5000	3	2	3	1	0	2	5000	Too Complicated & No Market Need
+Observa	Insolvenz / Gefloppt	Software / Cloud Security	2020	14	3	2	2	91454	1	3	2	1	6600000	3	462000	k.A.
+MotionThink	Insolvenz / Gefloppt	Productivity / Freelancer Tools	2013	24	3	2	2	100000	2	2	2	1	0	3	100000	k.A.
+Teacher Finder	Insolvenz / Gefloppt	Education / Teacher Marketplace	2016	96	3	3	4	30000	3	3	3	2	100000	5	0	k.A.
+Formatically	Insolvenz / Gefloppt	Education / Instant Citation Tool	2013	240	2	2	4	10000	2	1	2	1	5300	3	10000	k.A.
+Tali	Insolvenz / Gefloppt	Software / Voice Timekeeping SaaS	2017	16	3	3	1	750000	3	2	2	1	36000	3	750000	k.A.
+Gulp	Insolvenz / Gefloppt	Software & Hardware / Bar Cover App	2019	8	2	3	1	15000	4	1	3	1	10000	4	15000	Bad Unit Economics & Weak Value Proposition
+NOX & NOX Express	Insolvenz / Gefloppt	e-Commerce / Alcohol Delivery	2015	24	3	4	4	90000	4	5	3	3	183000	6	90000	Mismanagement of Funds, Tech Gap & Competition
+WedMap	Insolvenz / Gefloppt	Software / Wedding Marketplace	2015	4	2	2	1	200000	3	3	2	2	20000	4	0	Egos, Over-Engineering & Lack of Customer Validation
+Rankd SEO	Erfolgreich	Analytics / Backlink Database	2019	4	4	5	4	2000	4	1	1	3	25000	5	0	Fast Validation & Recurring Revenue Model
+Tailor	Insolvenz / Gefloppt	Analytics / A/B Testing Software	2017	8	1	3	1	30000	2	1	1	1	0	2	0	Broken Product, No Marketing & Lack of Focus
+Hubrif	Insolvenz / Gefloppt	Entertainment / African Short Films VOD	2015	54	3	3	4	10000	2	2	2	2	0	3	2000	Small Niche, No Monetization & Founder Disputes
+Tzelon	Insolvenz / Gefloppt	SaaS (Monatsabonnement für Streamer)	2019	12	3	2	1	25000	3	1	2	1	0	2	0	Fehlendes Audience Building, mangelnde Marktorientierung vor dem Coden, zu frühes Aufgeben der Jobs
+Sharkius	Insolvenz / Gefloppt	Social Games (In-Game / Facebook Plattform)	2007	4	3	5	1	500000	5	2	2	3	1000000	5	0	Wachstum zu schnell, fehlende Marketing-Erfahrung nach Plattform-Änderungen von Facebook, keine E-Mail-Liste
+Brisk	Erfolgreich	Prescriptive Intelligence SaaS (Sales Data / CRM AI)	2014	12	4	4	1	1800000	4	3	4	3	1000000	6	2000000	Abhängigkeit von Salesforce, fehlender Fokus bei Daten und UI, zu breite Use Cases
+Flux	Insolvenz / Gefloppt	Modulare Multi-Messaging-Plattform (SaaS / Enterprise)	2018	16	3	2	1	85000	2	4	1	1	0 €	3	85000	Über-Ingenieurwesen (Technischer Idealismus, Mikroservices-Zoo, DSL in Erlang), zu früher Fokus auf Consumer statt B2B, schlechter Co-Founder-Fit, geplatzte Enterprise-Vertragsverhandlungen
+ToyGaroo	Insolvenz / Gefloppt	E-Commerce / Abo-Modell ("Netflix für Spielzeug")	2018	8	4	4	3	250000	4	2	3	2	0 €	4	250000	Hohe Inventar- und Logistik-/Versandkosten, schlechte Einkaufskonditionen bei Spielzeugherstellern, zu früher und unvorbereiteter Auftritt bei Shark Tank mit erzwungener Skalierung gegen besseres Wissen
+Tandem	Insolvenz / Gefloppt	Live-Streaming-Plattform für Fitness (Consumer-SaaS / Creator-Economy)	2018	6	4	3	2	25000	3	2	4	1	0 €	3	0	Mangelnde inhaltliche Attraktivität von Fitness-Live-Streams im Vergleich zu Gaming, technische Hürden bei mobiler Stream-Qualität, Konkurrenz durch etablierte Netzwerke wie Instagram/Facebook, Gründer-Burnout
+Boston Apartment Hub	Insolvenz / Gefloppt	Immobilienplattform / Verifizierte Mietwohnungsinserate (B2B-SaaS / Marktplatz)	2018	52	3	2	1	75000	3	1	2	1	25.000 €	3	0	Marktresistenz gegen neue Vermarktungsformate, extrem hoher manueller Aufwand bei der Datenpflege (Full-time Data Entry), zu frühes Timing des Marktes vor modernen Technologie-Standards
+Zor Technology	Insolvenz / Gefloppt	Import & Resale von Unterhaltungselektronik (E-Commerce)	2008	2	3	5	1	10000	5	1	4	4	100.000 €	5	1000	Verletzung von geistigem Eigentum (IP) / Markenrecht sowie eine plötzliche Unterlassungsklage einer großen Anwaltskanzlei (Apple), mangelnde Branchenerfahrung des erst 16-jährigen Gründers
+Taleship	Insolvenz / Gefloppt	Soziale Schreibplattform & geplantes Education-SaaS	2018	20	3	3	2	50000	3	2	3	1	0 €	4	0	Verheerende Auswirkungen des Hurrikans Maria (dreimonatiger Stromausfall, Verlust aller potenziellen Schul-Kunden), mangelnde Marketing-Erfahrung und schwindende Leidenschaft des Gründers am Ende
+Hashtag Pirate	Insolvenz / Gefloppt	Instagram Hashtag Suchmaschine / SaaS	2015	8	3	4	1	10000	4	2	2	2	5.000 €	4	3800	Kompletter Ausfall durch Änderungen und Einschränkungen an der Instagram-API (Blockierung von Suchanfragen im Juni 2016 nach Übernahme durch Facebook), vollständige Abhängigkeit von einer externen Plattform, fehlende Monetarisierung vor dem Aus
+Muun	Insolvenz / Gefloppt	Coworking SaaS für Raumbetreiber (B2B)	2018	1	4	3	3	15000	3	4	3	2	10.000 €	4	0	Konkurrenz durch etablierte Mitbewerber mit deutlich mehr Features und besserer Preissetzung, geringe Zahlungsbereitschaft klammer Betreiber, unzureichendes Post-Launch-Marketing
+Phez	Insolvenz / Gefloppt	Reddit-Alternative mit Bitcoin-Belohnungen (Social Media / Web3-Vorläufer)	2015	4	2	2	1	5000	3	1	2	1	1.000 €	3	0	Mangelhaftes Geschäftsmodell mit Fehlanreizen (Nutzer posteten nur für Mikro-Belohnungen), starkes Spam-Aufkommen, fehlende organische Reichweite oder Marketingstrategie sowie hohes Opportunitätskostenrisiko
+Fantastic House Buyers	Insolvenz / Gefloppt	PropTech / Digitaler Assistent für Hauskäufer im UK (B2C-SaaS / Empfehlungsmodell)	2018	24	2	2	1	20000	2	1	2	2	5.000 €	3	530	Kein echter Marktbedarf ("building something no-one wanted"), fehlende Vorab-Validierung der Idee vor dem Coden, schwieriger und konservativer UK-Immobilienmarkt, starke Konkurrenz durch etablierte Portale
+BusyMind	Insolvenz / Gefloppt	Achtsamkeits-App für Eltern und stille Meditation (Mobile-SaaS)	2018	4	3	3	1	5000	3	1	3	1	5.000 €	3	0	Mangel an verfügbare Zeit und Engagement des Gründers (eingebunden durch Familie und Vollzeitjob), zu frühes Aufgeben aus Angst vor mangelndem Erfolg, fehlendes Marketing und Audience Building
+Onepagetrip	Insolvenz / Gefloppt	Reise-Itinerar-Sharing-Community & Marktplatz	2018	52	1	2	2	100000	2	1	2	1	10.000 €	3	0	Fehlendes Geschäftsmodell und Monetarisierungsplan von Beginn an, keine Vorab-Validierung, starker Wettbewerb durch milliardenschwere Reiseportale (SEO/AdWords kaum schlagbar), Beibehaltung der Hauptberufe und schwindender Runway in Sydney
+Legaats	Insolvenz / Gefloppt	Social-App für Babyboomer zum Teilen von Lebensweisheiten	2017	30	1	2	1	50000	2	1	2	1	10.000 €	3	0	Zu langsame Validierung, unklarer Business Case, mangelnde Empathie mit der älteren Zielgruppe, fehlende Freude an der Umsetzung und kein unfairer Wettbewerbsvorteil (fehlendes technisches Know-how)
+Lockpick Entertainment	Insolvenz / Gefloppt	MMORTS-Spieleentwicklung (Dreamlords)	2006	104	3	4	1	500000	4	3	3	2	1.000.000 €	5	1000000	Übermäßiges Aufblähen des Funktionsumfangs (Scope Creep/Overshooting) statt Iteration am Core-Gameplay, unreifes Produkt bei Launch, schwierige Marktveränderungen (Aufstieg von Mobile Gaming nach iPhone-Release) sowie fehlende Content-Pipelines für Langzeit-Ligen
+WorldOS	Insolvenz / Gefloppt	P2P-Infrastrukturanbieter (B2B / Tech-Infrastruktur)	2003	8	1	1	1	20000	1	1	1	1	0 €	1	0	Technologie um der Technologie willen ("Tech for tech's sake"), Versuch ein reines Modewort (Buzzword) zu productizen, mangelnder Kundendialog und fehlendes Lösen eines echten Problems
+Botnim	Insolvenz / Gefloppt	Web-App & Chatbot für nährwertbasierte Gerichtsuchen in Restaurants (B2B2C)	2018	12	2	2	3	20000	3	3	2	1	5.000 €	3	2000	Grundlegend falsche Marktabschätzung und fehlende Validierung (Menschen, die auf ihre Ernährung achten, essen selten auswärts; umgekehrt ist Restaurantgängern der Nährwert egal), kompliziertes B2B2C-Modell mit Henne-Ei-Problem (Restaurants wollten erst Nutzer, Nutzer wollten erst Restaurants), hohe Logistiklast (Fahrten zum Labor, hohe Dish-Check-Kosten von ~80 $)
+Ropero	Insolvenz / Gefloppt	T-Shirt-Marktplatz und E-Commerce (B2C)	2005	12	2	3	1	20000	3	1	2	2	25.000 €	4	500	Markt in Mexiko war für E-Commerce noch nicht bereit (fehlende Kreditkarten, mangelndes Vertrauen), zu groß gestartet ohne Businessplan, hohe Vorabkosten für unvorhersehbare T-Shirt-Bestände und Größen, hohe Versandkosten außerhalb der Großstädte sowie Alleinarbeit als Solopreneur
+ABBY	Insolvenz / Gefloppt	Dokumentations- und Evaluierungsservice für A/B-Tests (B2B-SaaS)	2018	39	3	3	1	50000	3	1	2	1	10.000 €	3	100	Fehlender Marktbedarf bzw. mangelndes Bewusstsein für den Wert von A/B-Test-Dokumentationen, Notwendigkeit der Nutzeraufklärung vor dem Nutzen, starke Konkurrenz durch etablierte End-to-End-Tools wie Optimizely und Google Analytics, unvorbereitete Go-to-Market-Strategie
+BeehiveID	Insolvenz / Gefloppt	Biometrie- und Betrugserkennungs-SaaS für Online-Accounts (B2B)	2018	12	4	3	1	100000	3	4	4	1	50.000 €	4	70000	Entzug des Zugriffs auf die essenziellen Facebook-Daten durch den Plattformbetreiber, falscher Beachhead-Markt (Dating-Seiten tolerierten Fake-Accounts wegen Nutzerwachstum), zu später und reaktiver Pivot zu Selfie-Authentifizierung mit zu viel Reibung
+Delite	Insolvenz / Gefloppt	SaaS-Plattform für B2B-Großhandelsbestellungen	2018	8	3	3	3	50000	3	1	3	2	10.000 €	4	0	Zu großer und komplexer Scope, Produkt passte nicht zu den manuellen, persönlichen Abläufen im B2B-Vertrieb, fehlende Dringlichkeit ("nice-to-have"), zeitliche Einschränkungen durch Vollzeitjobs der Gründer sowie hoher Betreuungsaufwand bei technikferner Zielgruppe

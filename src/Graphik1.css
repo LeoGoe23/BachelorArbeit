@@ -1,0 +1,80 @@
+.pl-page {
+  padding-top: 38px;
+  background: #ffffff;
+}
+
+.pl-card {
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid #dde6f2;
+  box-shadow: 0 8px 26px rgba(26, 43, 63, 0.06);
+}
+
+.pl-head {
+  margin-bottom: 42px;
+}
+
+.pl-chart-wrap {
+  max-width: 780px;
+}
+
+.pl-page .plot-area {
+  fill: #fcfdff;
+  stroke: #c9d8ea;
+  stroke-width: 1.35;
+}
+
+body.pl-white-bg {
+  background: #ffffff !important;
+}
+
+.pl-curve {
+  fill: none;
+  stroke: #1f4fb8;
+  stroke-width: 2.3;
+  stroke-dasharray: 8 5;
+  opacity: 0.78;
+}
+
+.pl-callout-gold,
+.pl-callout-orange {
+  stroke: #1f4fb8;
+  stroke-width: 1.8;
+  opacity: 0.82;
+}
+
+.pl-callout-title-gold,
+.pl-callout-title-orange {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.pl-callout-title-gold,
+.pl-callout-text-gold {
+  fill: #2b4f82;
+}
+
+.pl-callout-title-orange,
+.pl-callout-text-orange {
+  fill: #2b4f82;
+}
+
+.pl-callout-text-gold,
+.pl-callout-text-orange {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pl-source {
+  margin: 14px auto 0;
+  max-width: 780px;
+  color: #70839a;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 980px) {
+  .pl-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

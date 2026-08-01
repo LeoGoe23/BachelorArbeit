@@ -1,0 +1,42 @@
+.g4-page {
+  padding-top: 38px;
+  background: #ffffff;
+}
+
+.g4-card {
+  padding-bottom: 40px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid #dde6f2;
+  box-shadow: 0 6px 20px rgba(26, 43, 63, 0.04);
+}
+
+.g4-chart-wrap {
+  max-width: 980px;
+  padding-top: 0;
+}
+
+.g4-chart-wrap svg {
+  height: 420px;
+}
+
+body.g4-white-bg {
+  background: #ffffff !important;
+}
+
+.g4-bar {
+  fill: #15803d;
+  opacity: 0.9;
+}
+
+.g4-bar-value {
+  fill: #12361f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .g4-chart-wrap svg {
+    height: auto;
+    aspect-ratio: 2.2;
+  }
+}

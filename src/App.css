@@ -192,6 +192,39 @@ textarea {
   line-height: 1.45;
 }
 
+.project-footer {
+  margin-top: 22px;
+  margin-bottom: 6px;
+  padding: 16px 18px;
+  border: 1px solid #dbe6f4;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f5f9ff 100%);
+}
+
+.project-footer h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #24384f;
+}
+
+.project-footer p {
+  margin: 8px 0 0;
+  color: #5f7186;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.project-footer a {
+  color: #1846a3;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-footer a:hover,
+.project-footer a:focus-visible {
+  text-decoration: underline;
+}
+
 .topbar-nav {
   display: inline-flex;
   flex-wrap: wrap;

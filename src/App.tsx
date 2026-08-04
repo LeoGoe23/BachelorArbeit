@@ -116,25 +116,12 @@ function App() {
   const datasetSummary = `${parsed.rows.length} Datensätze · ${parsed.headers.length} Spalten`
   const numericColumns = useMemo(() => getNumericColumns(parsed), [parsed])
   const numericColumnNames = useMemo(() => numericColumns.map((column) => column.name), [numericColumns])
-  const defaultDistributionColumn = useMemo(
-    () => pickPreferredColumn(parsed.headers, ['status / cluster', 'status/cluster', 'status', 'cluster']),
-    [parsed.headers],
-  )
   const selectedDistributionColumn = useMemo(
-    () => resolveSelectedColumn(distributionColumn, parsed.headers, defaultDistributionColumn),
-    [distributionColumn, parsed.headers, defaultDistributionColumn],
+    () => resolveSelectedColumn(distributionColumn, parsed.headers, parsed.headers[0] ?? 'Status'),
+    [distributionColumn, parsed.headers],
   )
-  const defaultX = useMemo(
-    () => pickPreferredColumn(numericColumnNames, ['hypothesen', 'k2', 'test']),
-    [numericColumnNames],
-  )
-  const defaultY = useMemo(() => {
-    const preferredY = pickPreferredColumn(numericColumnNames, ['gesamterfolg', 'gesamtscore', 'gesamt', 'erfolg'])
-    if (preferredY && preferredY !== defaultX) {
-      return preferredY
-    }
-    return numericColumns.find((column) => column.name !== defaultX)?.name ?? defaultX
-  }, [defaultX, numericColumnNames, numericColumns])
+  const defaultX = numericColumns[0]?.name ?? ''
+  const defaultY = numericColumns.find((column) => column.name !== defaultX)?.name ?? defaultX
   const selectedX = useMemo(
     () => resolveSelectedColumn(xColumn, numericColumnNames, defaultX),
     [xColumn, numericColumnNames, defaultX],
@@ -321,14 +308,16 @@ function App() {
 
       {activeTab === 'vergleich' ? (
         <>
+      <section className="tab-rationale">
+        <h2>Warum diese Ansicht?</h2>
+        <p>
+          Diese Ansicht zeigt lineare Muster und Zusammenhaenge zwischen Kennzahlen besonders schnell und macht
+          erkennbare Trends direkt sichtbar.
+        </p>
+      </section>
+
       <section className="compare-picker-panel">
         <h2>Was soll verglichen werden?</h2>
-        <p className="compare-intro">
-          Hier waehlen Sie zuerst die zwei Kennzahlen fuer den direkten Vergleich. Die Auswahl fuer die
-          Status-Verteilung steht direkt ueber der Statistik. Die Ergebnisse werden direkt in den Diagrammen darunter
-          angezeigt; in der Bachelorarbeit
-          finden Sie das im Abschnitt "Datenbasis und Auswertung".
-        </p>
 
         <div className="control-box-grid">
           <article className="control-box">
@@ -679,6 +668,19 @@ function App() {
       </section>
         </>
       ) : null}
+
+      <footer className="project-footer" aria-labelledby="project-footer-title">
+        <h2 id="project-footer-title">Hinweis zur Auswertung</h2>
+        <p>
+          Diese Seite dient als Anhang zur Bachelorarbeit und zeigt die zugehoerige Datenauswertung. Es handelt sich
+          nicht um eine vollstaendige oeffentliche Website, sondern um eine projektspezifische Darstellung, die nur
+          ueber den direkten Link verfuegbar ist.
+        </p>
+        <p>
+          Ansprechpartner: Leonhard Goetz · E-Mail: <a href="mailto:leonhad@stuenzbach.de">leonhad@stuenzbach.de</a>
+          {' · '}Telefon: <a href="tel:+4915776394652">015776394652</a>
+        </p>
+      </footer>
 
     </main>
   )

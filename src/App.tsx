@@ -75,7 +75,7 @@ type BoxplotMarker = {
 }
 
 type OutlierMethod = 'trim' | 'iqr'
-type HeatmapMetric = 'pearson' | 'spearman'
+type DashboardTab = 'vergleich' | 'verteilung' | 'boxplot'
 
 const STORAGE_KEYS = {
   xColumn: 'lean-dashboard-x-column',
@@ -98,10 +98,7 @@ function App() {
   const [yColumn, setYColumn] = useState(() => loadStoredText(STORAGE_KEYS.yColumn, ''))
   const [hideOutliers] = useState(() => loadStoredBoolean(STORAGE_KEYS.hideOutliers, true))
   const [outlierMethod] = useState<OutlierMethod>(() => loadStoredOutlierMethod())
-  const [distributionColumn, setDistributionColumn] = useState(() => {
-    const stored = loadStoredText(STORAGE_KEYS.distributionColumn, '')
-    return stored || 'Status'
-  })
+  const [distributionColumn, setDistributionColumn] = useState(() => loadStoredText(STORAGE_KEYS.distributionColumn, ''))
   const [tripleXColumn, setTripleXColumn] = useState(() => loadStoredText(STORAGE_KEYS.tripleXColumn, ''))
   const [tripleYColumn, setTripleYColumn] = useState(() => loadStoredText(STORAGE_KEYS.tripleYColumn, ''))
   const [tripleZColumn, setTripleZColumn] = useState(() => loadStoredText(STORAGE_KEYS.tripleZColumn, ''))
@@ -111,10 +108,7 @@ function App() {
     return stored || 'MVP-Speed'
   })
   const [boxplotTopTrim, setBoxplotTopTrim] = useState<number>(() => loadStoredBoxplotTopTrim())
-  const [heatmapMetric, setHeatmapMetric] = useState<HeatmapMetric>('pearson')
-  const [heatmapHideOutliers, setHeatmapHideOutliers] = useState<boolean>(true)
-  const [heatmapOutlierMethod, setHeatmapOutlierMethod] = useState<OutlierMethod>('trim')
-  const [heatmapColumns, setHeatmapColumns] = useState<string[]>([])
+  const [activeTab, setActiveTab] = useState<DashboardTab>('vergleich')
 
   const activeInput = demoData
 
@@ -122,12 +116,25 @@ function App() {
   const datasetSummary = `${parsed.rows.length} Datensätze · ${parsed.headers.length} Spalten`
   const numericColumns = useMemo(() => getNumericColumns(parsed), [parsed])
   const numericColumnNames = useMemo(() => numericColumns.map((column) => column.name), [numericColumns])
-  const selectedDistributionColumn = useMemo(
-    () => resolveSelectedColumn(distributionColumn, parsed.headers, parsed.headers[0] ?? 'Status'),
-    [distributionColumn, parsed.headers],
+  const defaultDistributionColumn = useMemo(
+    () => pickPreferredColumn(parsed.headers, ['status / cluster', 'status/cluster', 'status', 'cluster']),
+    [parsed.headers],
   )
-  const defaultX = numericColumns[0]?.name ?? ''
-  const defaultY = numericColumns.find((column) => column.name !== defaultX)?.name ?? defaultX
+  const selectedDistributionColumn = useMemo(
+    () => resolveSelectedColumn(distributionColumn, parsed.headers, defaultDistributionColumn),
+    [distributionColumn, parsed.headers, defaultDistributionColumn],
+  )
+  const defaultX = useMemo(
+    () => pickPreferredColumn(numericColumnNames, ['hypothesen', 'k2', 'test']),
+    [numericColumnNames],
+  )
+  const defaultY = useMemo(() => {
+    const preferredY = pickPreferredColumn(numericColumnNames, ['gesamterfolg', 'gesamtscore', 'gesamt', 'erfolg'])
+    if (preferredY && preferredY !== defaultX) {
+      return preferredY
+    }
+    return numericColumns.find((column) => column.name !== defaultX)?.name ?? defaultX
+  }, [defaultX, numericColumnNames, numericColumns])
   const selectedX = useMemo(
     () => resolveSelectedColumn(xColumn, numericColumnNames, defaultX),
     [xColumn, numericColumnNames, defaultX],
@@ -197,24 +204,6 @@ function App() {
     () => (boxplotColumn ? computeBoxplotQuartiles(parsed, boxplotColumn, boxplotTopTrim) : null),
     [parsed, boxplotColumn, boxplotTopTrim],
   )
-  const selectedHeatmapColumns = useMemo(() => {
-    const valid = heatmapColumns.filter((column) => numericColumnNames.includes(column))
-    if (valid.length >= 2) {
-      return valid
-    }
-    return numericColumnNames.slice(0, Math.min(8, numericColumnNames.length))
-  }, [heatmapColumns, numericColumnNames])
-  const heatmapMatrix = useMemo(
-    () =>
-      buildCorrelationHeatmap(
-        parsed,
-        selectedHeatmapColumns,
-        heatmapMetric,
-        heatmapHideOutliers,
-        heatmapOutlierMethod,
-      ),
-    [parsed, selectedHeatmapColumns, heatmapMetric, heatmapHideOutliers, heatmapOutlierMethod],
-  )
   const boxplotMarker = useMemo(() => {
     if (!boxplotColumn) {
       return null
@@ -274,13 +263,6 @@ function App() {
     saveStoredValue(STORAGE_KEYS.boxplotTopTrim, String(boxplotTopTrim))
   }, [boxplotTopTrim])
 
-  useEffect(() => {
-    if (numericColumnNames.length === 0 || heatmapColumns.length > 0) {
-      return
-    }
-    setHeatmapColumns(numericColumnNames.slice(0, Math.min(8, numericColumnNames.length)))
-  }, [numericColumnNames, heatmapColumns.length])
-
 
   return (
     <main className="app-shell">
@@ -301,13 +283,51 @@ function App() {
         <div className="topbar-divider" aria-hidden="true" />
       </header>
 
+      <section className="download-panel" aria-labelledby="download-panel-title">
+        <div>
+          <h2 id="download-panel-title">Datengrundlage herunterladen</h2>
+          <p>
+            Die originale Excel-Datei fuer diese Auswertung koennen Sie hier direkt herunterladen.
+          </p>
+        </div>
+        <a className="download-panel-link" href="/Mappe2.xlsx" download>
+          Mappe2.xlsx herunterladen
+        </a>
+      </section>
+
+      <section className="analysis-tabs" aria-label="Analyseauswahl">
+        <button
+          type="button"
+          className={`analysis-tab${activeTab === 'vergleich' ? ' is-active' : ''}`}
+          onClick={() => setActiveTab('vergleich')}
+        >
+          Muster im Datensatz
+        </button>
+        <button
+          type="button"
+          className={`analysis-tab${activeTab === 'verteilung' ? ' is-active' : ''}`}
+          onClick={() => setActiveTab('verteilung')}
+        >
+          Haeufigkeitsverteilung
+        </button>
+        <button
+          type="button"
+          className={`analysis-tab${activeTab === 'boxplot' ? ' is-active' : ''}`}
+          onClick={() => setActiveTab('boxplot')}
+        >
+          Boxplot-Analyse
+        </button>
+      </section>
+
+      {activeTab === 'vergleich' ? (
+        <>
       <section className="compare-picker-panel">
         <h2>Was soll verglichen werden?</h2>
         <p className="compare-intro">
-          Hier wählst du zuerst die zwei Kennzahlen für den direkten Vergleich. Die Auswahl für die
-          Status-Verteilung steht direkt über der Statistik. Die Ergebnisse werden direkt in den Diagrammen darunter
+          Hier waehlen Sie zuerst die zwei Kennzahlen fuer den direkten Vergleich. Die Auswahl fuer die
+          Status-Verteilung steht direkt ueber der Statistik. Die Ergebnisse werden direkt in den Diagrammen darunter
           angezeigt; in der Bachelorarbeit
-          findest du das im Abschnitt "Datenbasis und Auswertung".
+          finden Sie das im Abschnitt "Datenbasis und Auswertung".
         </p>
 
         <div className="control-box-grid">
@@ -446,8 +466,6 @@ function App() {
         </section>
       ) : null}
 
-      <div className="graph-divider" aria-hidden="true" />
-
       <section className="chart-grid chart-grid-separated">
         <article className="chart-card triple-controls-panel">
           <div className="triple-controls">
@@ -550,9 +568,19 @@ function App() {
           </div>
         </section>
       ) : null}
+        </>
+      ) : null}
 
-      {statusDistribution.length > 0 ? (
+      {activeTab === 'verteilung' ? (
+        statusDistribution.length > 0 ? (
         <>
+          <section className="tab-rationale">
+            <h2>Warum diese Ansicht?</h2>
+            <p>
+              Diese Verteilung zeigt schnell, ob einzelne Kategorien dominant sind und wo ein moegliches Ungleichgewicht
+              in den Daten liegt.
+            </p>
+          </section>
           <div className="graph-divider" aria-hidden="true" />
           <section className="chart-grid status-distribution-grid">
           <article className="chart-card compare-card">
@@ -580,12 +608,25 @@ function App() {
           </article>
           </section>
         </>
+        ) : (
+          <section className="chart-grid status-distribution-grid">
+            <article className="chart-card compare-card">
+              <div className="empty-state">Fuer die Haeufigkeitsverteilung sind aktuell keine Daten verfuegbar.</div>
+            </article>
+          </section>
+        )
       ) : null}
 
+      {activeTab === 'boxplot' ? (
+        <>
+      <section className="tab-rationale">
+        <h2>Warum diese Ansicht?</h2>
+        <p>
+          Der Boxplot macht Median, Streuung und Ausreisser sofort sichtbar und eignet sich daher fuer einen schnellen
+          Robustheits-Check der Kennzahl.
+        </p>
+      </section>
       <div className="graph-divider" aria-hidden="true" />
-
-      <div className="graph-divider" aria-hidden="true" />
-
       <section className="chart-grid boxplot-distribution-grid">
         <article className="chart-card triple-controls-panel">
           <div className="panel-head">
@@ -636,85 +677,8 @@ function App() {
           </div>
         </article>
       </section>
-
-      <div className="graph-divider" aria-hidden="true" />
-
-      <section className="chart-grid heatmap-grid">
-        <article className="chart-card triple-controls-panel">
-          <div className="panel-head">
-            <div>
-              <h2>Korrelations-Heatmap</h2>
-              <p>Eigene Auswahl nur für die Heatmap, unabhängig von der Auswahl oben.</p>
-            </div>
-          </div>
-
-          <div className="heatmap-controls">
-            <label>
-              Metrik
-              <select value={heatmapMetric} onChange={(event) => setHeatmapMetric(event.target.value as HeatmapMetric)}>
-                <option value="pearson">Pearson r</option>
-                <option value="spearman">Spearman ρ</option>
-              </select>
-            </label>
-
-            <label className="switch-label">
-              <input
-                type="checkbox"
-                checked={heatmapHideOutliers}
-                onChange={(event) => setHeatmapHideOutliers(event.target.checked)}
-              />
-              Ausreißer ausblenden
-            </label>
-
-            {heatmapHideOutliers ? (
-              <label>
-                Methode
-                <select
-                  value={heatmapOutlierMethod}
-                  onChange={(event) => setHeatmapOutlierMethod(event.target.value as OutlierMethod)}
-                >
-                  <option value="trim">5%-95% Trim</option>
-                  <option value="iqr">IQR (1.5x)</option>
-                </select>
-              </label>
-            ) : null}
-          </div>
-
-          <label className="heatmap-multi-label">
-            Spaltenauswahl für die Heatmap
-            <select
-              multiple
-              size={Math.min(10, Math.max(5, numericColumnNames.length))}
-              value={selectedHeatmapColumns}
-              onChange={(event) => {
-                const selected = Array.from(event.target.selectedOptions).map((option) => option.value)
-                setHeatmapColumns(selected)
-              }}
-            >
-              {numericColumnNames.map((column) => (
-                <option key={`heatmap-col-${column}`} value={column}>
-                  {column}
-                </option>
-              ))}
-            </select>
-          </label>
-        </article>
-
-        <article className="chart-card compare-card">
-          <div className="panel-head compare-head">
-            <div className="compare-title-block">
-              <h2>Heatmap aller Paar-Korrelationen</h2>
-              <p>{heatmapMatrix.labels.length} Kennzahlen in der Matrix.</p>
-            </div>
-          </div>
-
-          {heatmapMatrix.labels.length > 1 ? (
-            <CorrelationHeatmapChart labels={heatmapMatrix.labels} matrix={heatmapMatrix.matrix} />
-          ) : (
-            <div className="empty-state">Bitte mindestens zwei numerische Spalten in der Heatmap-Auswahl markieren.</div>
-          )}
-        </article>
-      </section>
+        </>
+      ) : null}
 
     </main>
   )
@@ -910,45 +874,6 @@ function pearsonCorrelation(
   const pairs = filtered ? filtered.points : rawPairs
 
   return pearsonFromPairs(pairs)
-}
-
-function spearmanCorrelation(
-  parsed: ParsedTable,
-  xName: string,
-  yName: string,
-  excludeOutliers = false,
-  outlierMethod: OutlierMethod = 'trim',
-) {
-  const rawPairs = buildPairSeries(parsed, xName, yName)
-  const filtered = excludeOutliers ? filterOutlierPairs(rawPairs, outlierMethod) : null
-  const pairs = filtered ? filtered.points : rawPairs
-
-  return spearmanFromPairs(pairs)
-}
-
-function buildCorrelationHeatmap(
-  parsed: ParsedTable,
-  columns: string[],
-  metric: HeatmapMetric,
-  excludeOutliers: boolean,
-  outlierMethod: OutlierMethod,
-) {
-  const labels = columns.filter((column) => column && parsed.headers.includes(column))
-  const matrix = labels.map((xLabel, rowIndex) =>
-    labels.map((yLabel, columnIndex) => {
-      if (rowIndex === columnIndex) {
-        return 1
-      }
-
-      if (metric === 'spearman') {
-        return spearmanCorrelation(parsed, xLabel, yLabel, excludeOutliers, outlierMethod)
-      }
-
-      return pearsonCorrelation(parsed, xLabel, yLabel, excludeOutliers, outlierMethod)
-    }),
-  )
-
-  return { labels, matrix }
 }
 
 function pearsonFromPairs(pairs: PairSeries[]) {
@@ -1169,87 +1094,6 @@ function average(values: number[]) {
 
 function formatCorrelation(value: number) {
   return value.toFixed(2)
-}
-
-function correlationToColor(value: number | null) {
-  if (value === null) {
-    return '#eef2ff'
-  }
-
-  const clamped = Math.max(-1, Math.min(1, value))
-  const hue = clamped >= 0 ? 200 : 14
-  const saturation = 88
-  const lightness = 94 - Math.abs(clamped) * 42
-  return `hsl(${hue} ${saturation}% ${lightness}%)`
-}
-
-function CorrelationHeatmapChart({
-  labels,
-  matrix,
-}: {
-  labels: string[]
-  matrix: Array<Array<number | null>>
-}) {
-  const cellWidth = 44
-  const cellHeight = 22
-  const left = 178
-  const top = 74
-  const width = left + labels.length * cellWidth + 38
-  const height = top + labels.length * cellHeight + 34
-
-  return (
-    <div className="heatmap-wrap">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Korrelations-Heatmap für ausgewählte Kennzahlen">
-        {labels.map((rowLabel, row) => (
-          <text
-            key={`row-label-${rowLabel}`}
-            x={left - 10}
-            y={top + row * cellHeight + cellHeight / 2 + 4}
-            className="heatmap-axis-label"
-            textAnchor="end"
-          >
-            {rowLabel}
-          </text>
-        ))}
-
-        {labels.map((colLabel, column) => (
-          <text
-            key={`col-label-${colLabel}`}
-            x={left + column * cellWidth + cellWidth / 2}
-            y={top - 10}
-            className="heatmap-axis-label"
-            textAnchor="middle"
-            transform={`rotate(-16 ${left + column * cellWidth + cellWidth / 2} ${top - 10})`}
-          >
-            {colLabel}
-          </text>
-        ))}
-
-        {matrix.map((rowValues, row) =>
-          rowValues.map((value, column) => {
-            const x = left + column * cellWidth
-            const y = top + row * cellHeight
-            return (
-              <g key={`cell-${row}-${column}`}>
-                <rect
-                  x={x}
-                  y={y}
-                  width={cellWidth - 4}
-                  height={cellHeight - 4}
-                  rx="8"
-                  fill={correlationToColor(value)}
-                  stroke="#c9d7e8"
-                />
-                <text x={x + cellWidth / 2} y={y + cellHeight / 2 + 4} className="heatmap-cell-value" textAnchor="middle">
-                  {value === null ? 'n/a' : value.toFixed(2)}
-                </text>
-              </g>
-            )
-          }),
-        )}
-      </svg>
-    </div>
-  )
 }
 
 function ScatterPlot({

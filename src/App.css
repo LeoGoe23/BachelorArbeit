@@ -91,6 +91,107 @@ textarea {
   font-weight: 600;
 }
 
+.download-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+  padding: 16px 18px;
+  border: 1px solid #dbe6f4;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f8fbff 0%, #eef5ff 100%);
+}
+
+.download-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1f2933;
+}
+
+.download-panel p {
+  margin: 6px 0 0;
+  color: #5f7083;
+  font-size: 0.9rem;
+}
+
+.download-panel-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #9fbef8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1846a3;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.download-panel-link:hover,
+.download-panel-link:focus-visible {
+  border-color: #6f9ff5;
+  background: #f5f9ff;
+  color: #123b8c;
+}
+
+.analysis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.analysis-tab {
+  border: 1px solid #c9d7e8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3b4d63;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.analysis-tab:hover,
+.analysis-tab:focus-visible {
+  border-color: #8eb0f4;
+  color: #23384f;
+}
+
+.analysis-tab.is-active {
+  border-color: #6f9ff5;
+  background: #eaf2ff;
+  color: #143e8f;
+}
+
+.tab-rationale {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid #d7e3f2;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f4f8ff 100%);
+}
+
+.tab-rationale h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #24384f;
+}
+
+.tab-rationale p {
+  margin: 7px 0 0;
+  color: #5c7189;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .topbar-nav {
   display: inline-flex;
   flex-wrap: wrap;
@@ -793,11 +894,20 @@ textarea {
     gap: 14px 16px;
   }
 
+  .analysis-tabs {
+    gap: 8px;
+  }
+
   .topbar,
   .chart-grid {
     grid-template-columns: 1fr;
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .download-panel {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .topbar-controls {
@@ -849,6 +959,44 @@ textarea {
   }
 
   .topbar-nav a {
+    font-size: 0.84rem;
+  }
+
+  .download-panel {
+    padding: 14px;
+  }
+
+  .download-panel h2 {
+    font-size: 0.95rem;
+  }
+
+  .download-panel p {
+    font-size: 0.84rem;
+  }
+
+  .download-panel-link {
+    width: 100%;
+    min-height: 38px;
+    font-size: 0.82rem;
+  }
+
+  .analysis-tab {
+    width: 100%;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+
+  .tab-rationale {
+    margin-top: 14px;
+    padding: 12px;
+  }
+
+  .tab-rationale h2 {
+    font-size: 0.92rem;
+  }
+
+  .tab-rationale p {
     font-size: 0.84rem;
   }
 
@@ -1165,72 +1313,6 @@ textarea {
 
   .compare-intro {
     text-align: left;
-  }
-}
-
-.heatmap-grid {
-  margin-top: 16px;
-}
-
-.heatmap-controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(180px, 1fr));
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.heatmap-controls label,
-.heatmap-multi-label {
-  display: grid;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.heatmap-controls select,
-.heatmap-multi-label select {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: #ffffff;
-  color: var(--text);
-  padding: 8px 10px;
-}
-
-.heatmap-multi-label select {
-  min-height: 168px;
-}
-
-.heatmap-wrap {
-  overflow-x: auto;
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 22px 10px 14px;
-}
-
-.heatmap-wrap svg {
-  display: block;
-  width: 585px;
-  max-width: 100%;
-  height: 280px;
-  margin: 0 auto;
-}
-
-.heatmap-axis-label {
-  fill: #334a66;
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-.heatmap-cell-value {
-  fill: #1f2f45;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-@media (max-width: 900px) {
-  .heatmap-controls {
-    grid-template-columns: 1fr;
   }
 }
 
